@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Simple Calculator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Barlow,Arial,sans-serif;color:#fff;min-height:100vh;display:grid;place-items:center;padding:30px 16px;background:radial-gradient(circle at 80% 15%,#5a4713,transparent 55%),#050506}
+h1,h2,output{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase}
+main{width:min(1100px,100%);display:grid;grid-template-columns:1fr 480px;gap:60px;align-items:center}
+h1{font-size:clamp(3rem,8vw,7rem);line-height:1.02}
+.intro p{color:#bbb;font-size:1.2rem;margin-top:20px;max-width:36ch}
+.calc{padding:30px;background:#0e0e11;border:1px solid #d4af3766;box-shadow:0 40px 90px #000c}
+.screen{text-align:right;padding:18px;margin-bottom:8px;background:#000;border-bottom:3px solid #d4af37}
+#expression{color:#999;min-height:24px;overflow-wrap:anywhere}
+output{display:block;font-size:3.4rem;color:#d4af37;overflow-wrap:anywhere}
+output.error{color:#ff5d5d;font-size:1.8rem}
+output.pop{animation:pop .45s}
+label{display:block;margin:14px 0 6px;color:#bbb}
+input{width:100%;padding:14px;font:500 1.3rem Barlow,Arial,sans-serif;color:#fff;background:#17171c;border:1px solid #333}
+input:focus{outline:0;border-color:#d4af37;box-shadow:0 0 0 3px #d4af3733}
+.keys{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:22px 0 10px}
+button{font:700 1.8rem Barlow,Arial,sans-serif;color:#fff;cursor:pointer;border:0;padding:12px;background:linear-gradient(90deg,#d4af37 50%,#222229 50%) right/200% 100%;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);transition:.35s}
+button small{font-size:1rem;margin-left:6px}
+button:hover,button:focus-visible,button.active{background-position:left;color:#000}
+button:active{transform:scale(.96)}
+#clear{width:100%;font-size:1rem}
+h2{font-size:1.3rem;margin:24px 0 8px}
+ul{list-style:none;color:#bbb;max-height:130px;overflow:auto}
+li{padding:6px 0;border-bottom:1px solid #222}
+@keyframes pop{from{opacity:0;transform:translateY(18px)}}
+@media(max-width:900px){main{grid-template-columns:1fr;gap:30px}.calc{padding:20px}}
+</style>
+</head>
+<body>
+  <!-- Practical 4: Interactive Simple Calculator -->
+  <main>
+    <section class="intro">
+      <h1>Precision calculator</h1>
+      <p>Enter two numbers, then choose an operation. You can also press + - * / on your keyboard.</p>
+    </section>
+
+    <section class="calc">
+      <div class="screen">
+        <p id="expression">Ready when you are</p>
+        <output id="result" aria-live="polite">0</output>
+      </div>
+
+      <label for="first">First number</label>
+      <input type="number" id="first" step="any" placeholder="25">
+      <label for="second">Second number</label>
+      <input type="number" id="second" step="any" placeholder="5">
+
+      <div class="keys">
+        <button id="add">+ <small>Add</small></button>
+        <button id="subtract">− <small>Subtract</small></button>
+        <button id="multiply">× <small>Multiply</small></button>
+        <button id="divide">÷ <small>Divide</small></button>
+      </div>
+      <button id="clear">Clear all</button>
+
+      <h2>History</h2>
+      <ul id="history"></ul>
+    </section>
+  </main>
+  <script>
+// Separate function for each calculation
+function add(a, b) { return a + b; }
+function subtract(a, b) { return a - b; }
+function multiply(a, b) { return a * b; }
+function divide(a, b) { return a / b; }
+
+const first = document.getElementById('first');
+const second = document.getElementById('second');
+const result = document.getElementById('result');
+const expression = document.getElementById('expression');
+const historyList = document.getElementById('history');
+
+// Show a result or an error message using DOM methods
+function show(text, detail, isError) {
+  result.textContent = text;
+  expression.textContent = detail;
+  result.classList.toggle('error', isError);
+  result.classList.remove('pop');
+  void result.offsetWidth; // restarts the animation
+  result.classList.add('pop');
+}
+
+function calculate(operation, symbol) {
+  if (first.value === '' || second.value === '') {
+    show('Missing number', 'Please fill in both boxes', true);
+    return;
+  }
+
+  const a = Number(first.value);
+  const b = Number(second.value);
+
+  // Conditional statement to prevent division by zero
+  if (operation === divide && b === 0) {
+    show('Cannot divide by zero', `${a} ÷ 0`, true);
+    return;
+  }
+
+  // Round off tiny decimal errors such as 0.1 + 0.2
+  const answer = Number(operation(a, b).toPrecision(12));
+  const detail = `${a} ${symbol} ${b}`;
+  show(answer, detail, false);
+
+  const item = document.createElement('li');
+  item.textContent = `${detail} = ${answer}`;
+  historyList.prepend(item);
+}
+
+// Handle button clicks with addEventListener()
+document.getElementById('add').addEventListener('click', () => calculate(add, '+'));
+document.getElementById('subtract').addEventListener('click', () => calculate(subtract, '−'));
+document.getElementById('multiply').addEventListener('click', () => calculate(multiply, '×'));
+document.getElementById('divide').addEventListener('click', () => calculate(divide, '÷'));
+
+document.getElementById('clear').addEventListener('click', () => {
+  first.value = '';
+  second.value = '';
+  historyList.replaceChildren();
+  show('0', 'Ready when you are', false);
+  first.focus();
+});
+
+// Keyboard shortcuts (the minus key still types negative numbers in an empty box)
+document.addEventListener('keydown', event => {
+  const ids = { '+': 'add', '-': 'subtract', '*': 'multiply', '/': 'divide' };
+  const id = ids[event.key];
+  if (!id) return;
+  if (event.key === '-' && event.target.value === '' && !event.target.validity.badInput) return;
+  event.preventDefault();
+  document.getElementById(id).click();
+});
+</script>
+</body>
+</html>

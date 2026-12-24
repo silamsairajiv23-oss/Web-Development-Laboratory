@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Incredible India | Travel Guide</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Purpose: A travel information webpage about famous tourist places in India (Practical 1, HTML Fundamentals). -->
+  <nav>
+    <a class="logo" href="#home">Yatra</a>
+    <div>
+      <a href="#about">About</a>
+      <a href="#places">Places</a>
+      <a href="#top3">Top 3</a>
+      <button id="theme">Dark mode</button>
+    </div>
+  </nav>
+
+  <header id="home">
+    <h1>Incredible India</h1>
+    <p id="caption">Snow peaks, marble wonders, golden deserts and quiet backwaters.</p>
+    <a class="cta" href="#places">Explore places</a>
+    <div id="dots"></div>
+  </header>
+
+  <main>
+    <section id="about">
+      <h2>About the destination</h2>
+      <p><b>India</b> is a land of <i>remarkable variety</i>. In one country you can walk on snow in the <mark>Himalayas</mark>, relax on the beaches of Goa and stand before the Taj Mahal, one of the best known monuments in the world.</p>
+      <p>Every region has its own <u>food, language and festivals</u>.<br>Choose a state below, search for a place, and save the ones you want to visit.</p>
+    </section>
+    <hr>
+    <section id="places">
+      <h2>Famous places by state</h2>
+      <h4>Jammu &amp; Kashmir is a Union Territory; the others are states.</h4>
+      <input type="search" id="search" placeholder="Search a place, e.g. Manali" aria-label="Search places">
+      <div class="chips">
+      <button class="chip active" data-filter="all">All</button>
+      <button class="chip" data-filter="himachal">Himachal Pradesh</button>
+      <button class="chip" data-filter="up">Uttar Pradesh</button>
+      <button class="chip" data-filter="goa">Goa</button>
+      <button class="chip" data-filter="jk">Jammu &amp; Kashmir</button>
+      <button class="chip" data-filter="rajasthan">Rajasthan</button>
+      <button class="chip" data-filter="kerala">Kerala</button>
+      <button class="chip" data-filter="saved">Saved (<span id="count">0</span>)</button>
+      </div>
+      <div class="grid">
+      <article class="card" data-state="himachal" data-wiki="Manali,_Himachal_Pradesh">
+        <div class="photo"><button class="heart" aria-label="Save Manali" aria-pressed="false">♥</button></div>
+        <div class="body">
+          <small>Himachal Pradesh</small>
+          <h3>Manali</h3>
+          <p>A mountain town beside the Beas river, known for snow, pine forests and adventure sports.</p>
+          <p class="extra" hidden>Days here start with cold mountain air and the sound of the Beas. Old Manali has wooden houses, small cafes and apple orchards, while the new town has busy markets.</p>
+          <p class="extra" hidden>Go up to Solang Valley for paragliding, or drive through the Atal Tunnel into the stark landscapes of Lahaul. Try siddu, a local steamed bread.</p>
+          <p class="extra" hidden><strong>Best time:</strong> March to June, or December to February for snow<br><em>Do not miss:</em> Solang Valley, Hidimba Temple, Atal Tunnel</p>
+          <button class="more">Read the story</button>
+        </div>
+      </article>
+      <article class="card" data-state="himachal" data-wiki="Shimla">
+        <div class="photo"><button class="heart" aria-label="Save Shimla" aria-pressed="false">♥</button></div>
+        <div class="body">
+          <small>Himachal Pradesh</small>
+          <h3>Shimla</h3>
+          <p>The state capital and a former British summer capital, with colonial buildings and a toy train.</p>
+          <p class="extra" hidden>Shimla spreads along a ridge covered in deodar trees. Much of the centre is walkable, so you can stroll from Christ Church to the Mall Road at an easy pace.</p>
+          <p class="extra" hidden>The narrow-gauge train from Kalka is part of a UNESCO World Heritage listing and passes many tunnels and bridges on its climb.</p>
+          <p class="extra" hidden><strong>Best time:</strong> March to June<br><em>Do not miss:</em> The Ridge, Mall Road, Jakhoo Temple</p>
+          <button class="more">Read the story</button>
+        </div>
+      </article>
+      <article class="card" data-state="up" data-wiki="Taj_Mahal">
+        <div class="photo"><button class="heart" aria-label="Save Taj Mahal, Agra" aria-pressed="false">♥</button></div>
+        <div class="body">
+          <small>Uttar Pradesh</small>
+          <h3>Taj Mahal, Agra</h3>
+          <p>A white marble mausoleum built by Shah Jahan for Mumtaz Mahal, and a UNESCO World Heritage Site.</p>
+          <p class="extra" hidden>Construction began around 1632 and the complex took about two decades to complete. The marble seems to change colour from soft pink at dawn to bright white at noon.</p>
+          <p class="extra" hidden>Look closely at the flower inlay work and the Quranic calligraphy. Arrive at sunrise for softer light and smaller crowds.</p>
+          <p class="extra" hidden><strong>Best time:</strong> October to March (closed on Fridays)<br><em>Do not miss:</em> Agra Fort, Mehtab Bagh, Fatehpur Sikri</p>
+          <button class="more">Read the story</button>
+        </div>
+      </article>
+      <article class="card" data-state="up" data-wiki="Varanasi">
+        <div class="photo"><button class="heart" aria-label="Save Varanasi" aria-pressed="false">♥</button></div>
+        <div class="body">
+          <small>Uttar Pradesh</small>
+          <h3>Varanasi</h3>
+          <p>One of the world's oldest living cities, famous for its ghats on the Ganga.</p>
+          <p class="extra" hidden>Life in Varanasi turns towards the river. At sunrise, boats drift past bathers, temples and steps that have welcomed pilgrims for centuries.</p>
+          <p class="extra" hidden>In the evening, the Ganga Aarti fills the ghats with lamps, bells and chanting. The city is also loved for its silk sarees and street food.</p>
+          <p class="extra" hidden><strong>Best time:</strong> October to March<br><em>Do not miss:</em> Dashashwamedh Ghat, Kashi Vishwanath Temple, Sarnath</p>
+          <button class="more">Read the story</button>
+        </div>
+      </article>
+      <article class="card" data-state="goa" data-wiki="Baga,_Goa">
+        <div class="photo"><button class="heart" aria-label="Save Baga Beach" aria-pressed="false">♥</button></div>
+        <div class="body">
+          <small>Goa</small>
+          <h3>Baga Beach</h3>
+          <p>A lively beach with water sports, shacks and nightlife.</p>
+          <p class="extra" hidden>Baga is in North Goa, where golden sand meets a long row of beach shacks. It is one of the liveliest parts of the coast.</p>
+          <p class="extra" hidden>Spend the morning on water sports, the afternoon over a Goan fish curry and the evening watching the sunset by the sea.</p>
+          <p class="extra" hidden><strong>Best time:</strong> November to February<br><em>Do not miss:</em> Parasailing, Calangute Beach, night markets</p>
+          <button class="more">Read the story</button>
+        </div>
+      </article>
+      <article class="card" data-state="goa" data-wiki="Dudhsagar_Falls">
+        <div class="photo"><button class="heart" aria-label="Save Dudhsagar Falls" aria-pressed="false">♥</button></div>
+        <div class="body">
+          <small>Goa</small>
+          <h3>Dudhsagar Falls</h3>
+          <p>A tall, milky white waterfall on the Mandovi river, surrounded by forest.</p>
+          <p class="extra" hidden>The name means sea of milk, after the white foam that pours down the rocks in stages. A railway bridge crosses in front of the falls.</p>
+          <p class="extra" hidden>The trip usually includes a bumpy jeep ride through the forest. Access can close in the monsoon, so check before you go.</p>
+          <p class="extra" hidden><strong>Best time:</strong> October to December<br><em>Do not miss:</em> Jeep safari, spice plantations, rail viewpoint</p>
+          <button class="more">Read the story</button>
+        </div>
+      </article>
+      <article class="card" data-state="jk" data-wiki="Dal_Lake">
+        <div class="photo"><button class="heart" aria-label="Save Dal Lake, Srinagar" aria-pressed="false">♥</button></div>
+        <div class="body">
+          <small>Jammu &amp; Kashmir</small>
+          <h3>Dal Lake, Srinagar</h3>
+          <p>A calm lake known for houseboats, shikara rides and floating gardens.</p>
+          <p class="extra" hidden>Mornings on Dal Lake are quiet, with mist on the water and vendors selling flowers and vegetables from small boats.</p>
+          <p class="extra" hidden>Stay a night on a carved wooden houseboat, take a shikara at sunset and visit the terraced Mughal gardens nearby.</p>
+          <p class="extra" hidden><strong>Best time:</strong> April to October<br><em>Do not miss:</em> Shikara ride, Mughal gardens, Shankaracharya Temple</p>
+          <button class="more">Read the story</button>
+        </div>
+      </article>
+      <article class="card" data-state="jk" data-wiki="Gulmarg">
+        <div class="photo"><button class="heart" aria-label="Save Gulmarg" aria-pressed="false">♥</button></div>
+        <div class="body">
+          <small>Jammu &amp; Kashmir</small>
+          <h3>Gulmarg</h3>
+          <p>A meadow town that is one of India's best known skiing spots, with a high cable car.</p>
+          <p class="extra" hidden>Gulmarg means meadow of flowers. In summer the slopes are green and dotted with blooms, and in winter they lie under deep snow.</p>
+          <p class="extra" hidden>The gondola carries visitors high towards Apharwat Peak, with wide Himalayan views on a clear day.</p>
+          <p class="extra" hidden><strong>Best time:</strong> December to March for snow<br><em>Do not miss:</em> Gondola ride, skiing, Apharwat Peak</p>
+          <button class="more">Read the story</button>
+        </div>
+      </article>
+      <article class="card" data-state="jk" data-wiki="Pahalgam">
+        <div class="photo"><button class="heart" aria-label="Save Pahalgam" aria-pressed="false">♥</button></div>
+        <div class="body">
+          <small>Jammu &amp; Kashmir</small>
+          <h3>Pahalgam</h3>
+          <p>A green valley on the Lidder river, ringed by mountains.</p>
+          <p class="extra" hidden>Pahalgam sits where mountain streams meet, among pine forests and grassy slopes. It is also a base for the Amarnath pilgrimage.</p>
+          <p class="extra" hidden>Walk beside the Lidder, visit the nearby valleys and enjoy a warm cup of kahwa. Check local travel advice before visiting.</p>
+          <p class="extra" hidden><strong>Best time:</strong> April to October<br><em>Do not miss:</em> Betaab Valley, Aru Valley, Baisaran</p>
+          <button class="more">Read the story</button>
+        </div>
+      </article>
+      <article class="card" data-state="rajasthan" data-wiki="Hawa_Mahal">
+        <div class="photo"><button class="heart" aria-label="Save Hawa Mahal, Jaipur" aria-pressed="false">♥</button></div>
+        <div class="body">
+          <small>Rajasthan</small>
+          <h3>Hawa Mahal, Jaipur</h3>
+          <p>The pink sandstone Palace of Winds, with hundreds of small latticed windows.</p>
+          <p class="extra" hidden>Built in 1799, its honeycomb front let royal women watch street life without being seen. The many windows also let cool breezes through.</p>
+          <p class="extra" hidden>The best view of the facade is from across the road in the morning, when the sun lights up the pink stone.</p>
+          <p class="extra" hidden><strong>Best time:</strong> October to March<br><em>Do not miss:</em> City Palace, Jantar Mantar, Amber Fort</p>
+          <button class="more">Read the story</button>
+        </div>
+      </article>
+      <article class="card" data-state="rajasthan" data-wiki="Jaisalmer_Fort">
+        <div class="photo"><button class="heart" aria-label="Save Jaisalmer Fort" aria-pressed="false">♥</button></div>
+        <div class="body">
+          <small>Rajasthan</small>
+          <h3>Jaisalmer Fort</h3>
+          <p>A golden sandstone fort rising from the Thar Desert, where people still live.</p>
+          <p class="extra" hidden>Founded in the twelfth century, the fort holds homes, shops, temples and narrow lanes inside its massive walls.</p>
+          <p class="extra" hidden>At dusk the stone glows gold, which gives Jaisalmer the name Golden City. The nearby dunes are lovely for stargazing.</p>
+          <p class="extra" hidden><strong>Best time:</strong> November to February<br><em>Do not miss:</em> Sam sand dunes, Patwon ki Haveli, camel safari</p>
+          <button class="more">Read the story</button>
+        </div>
+      </article>
+      <article class="card" data-state="kerala" data-wiki="Munnar">
+        <div class="photo"><button class="heart" aria-label="Save Munnar" aria-pressed="false">♥</button></div>
+        <div class="body">
+          <small>Kerala</small>
+          <h3>Munnar</h3>
+          <p>A hill station covered in rolling tea gardens and cool mist.</p>
+          <p class="extra" hidden>Neat tea bushes cover the hills like green carpet, and clouds often drift right across the road.</p>
+          <p class="extra" hidden>Taste fresh tea, look for the Nilgiri tahr in Eravikulam and enjoy the cool climate of the Western Ghats.</p>
+          <p class="extra" hidden><strong>Best time:</strong> September to March<br><em>Do not miss:</em> Tea Museum, Eravikulam National Park, Mattupetty Dam</p>
+          <button class="more">Read the story</button>
+        </div>
+      </article>
+      <article class="card" data-state="kerala" data-wiki="Alappuzha">
+        <div class="photo"><button class="heart" aria-label="Save Alappuzha" aria-pressed="false">♥</button></div>
+        <div class="body">
+          <small>Kerala</small>
+          <h3>Alappuzha</h3>
+          <p>Known for houseboat cruises through palm-lined backwaters.</p>
+          <p class="extra" hidden>A network of canals, lagoons and paddy fields shapes daily life here. Villages line the water on both sides.</p>
+          <p class="extra" hidden>A houseboat lets you drift slowly, eat a Kerala meal cooked on board and watch the sunset over Vembanad Lake.</p>
+          <p class="extra" hidden><strong>Best time:</strong> November to February<br><em>Do not miss:</em> Houseboat stay, Vembanad Lake, Alappuzha Beach</p>
+          <button class="more">Read the story</button>
+        </div>
+      </article>
+      </div>
+      <p id="empty" hidden>No places found. Try another name or choose "All".</p>
+    </section>
+    <hr>
+    <section id="top3">
+      <h2>Three places to visit first</h2>
+      <ul>
+        <li><strong>Manali</strong> for mountains and snow</li>
+        <li><strong>Taj Mahal</strong> for history and architecture</li>
+        <li><strong>Goa</strong> for beaches and relaxation</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>Made by <em>Your Name</em> | Roll No: ______<br><small>Photos load from Wikipedia</small></footer>
+
+  <dialog id="modal">
+    <button id="close" aria-label="Close">✕</button>
+    <div id="mphoto" class="photo"></div>
+    <div id="mbody" class="body"></div>
+    <div class="arrows"><button id="prev">Previous</button><button id="next">Next place</button></div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechFest 2027 | Event Registration</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@800&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Outfit,sans-serif;color:#1d1846;background:linear-gradient(135deg,#140f3c,#4b2fbf 55%,#e0366f);line-height:1.5}
+h1,h2{font-family:'Playfair Display',serif;line-height:1.15}
+main{margin:auto;padding:90px 16px;scroll-margin-top:30px;display:grid;grid-template-columns:1fr 1.1fr;gap:50px;width:min(1080px,100%);align-items:center}
+.info{color:#fff}
+h1{font-size:clamp(3rem,7vw,5.2rem);margin-bottom:16px}
+.info>p{margin-bottom:14px;font-size:1.1rem}
+.ticket{margin-top:30px;background:linear-gradient(120deg,#ffb648,#ff7a8a);color:#1d1846;border-radius:20px;padding:24px;transform:rotate(-3deg);transition:.4s;box-shadow:0 24px 50px #0006;overflow-wrap:anywhere}
+.ticket:hover{transform:rotate(0) scale(1.03)}
+.ticket h2{font-size:2rem;margin:8px 0}
+.stub{border-top:3px dashed #1d184666;margin-top:16px;padding-top:12px;font-weight:600}
+form{background:#fff;border-radius:28px;padding:34px;box-shadow:0 30px 70px #0007}
+.bar{height:6px;background:#eeeaff;border-radius:6px;margin:14px 0 6px}
+.bar span{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,#4b2fbf,#e0366f);transition:width .4s}
+label,legend{display:block;font-weight:600;margin:14px 0 5px}
+input:not([type=radio],[type=checkbox]){width:100%;padding:12px 14px;border:2px solid #e4e0f7;border-radius:12px;font:inherit;background:#fbf9ff;transition:.3s}
+input:focus{outline:0;border-color:#4b2fbf;box-shadow:0 0 0 4px #4b2fbf22}
+input:user-valid{border-color:#1a9d6c}
+input:user-invalid{border-color:#d92d4a}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+fieldset{border:0}
+.pick{display:inline-block;margin:0 6px 8px 0;font-weight:400}
+.pick input{position:absolute;opacity:0}
+.pick span{display:block;padding:9px 16px;border:2px solid #e4e0f7;border-radius:30px;cursor:pointer;transition:.3s}
+.pick input:checked+span{background:#4b2fbf;border-color:#4b2fbf;color:#fff}
+.pick input:focus-visible+span{outline:3px solid #ffb648}
+.terms{font-weight:400}
+details{font-size:.95rem;color:#5d5880;cursor:pointer}
+.actions{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+button{font:inherit;font-weight:600;padding:12px 24px;border-radius:30px;border:2px solid #4b2fbf;background:none;color:#4b2fbf;cursor:pointer;transition:.3s}
+button[type=submit]{flex:1;border:0;color:#fff;background:linear-gradient(120deg,#4b2fbf,#e0366f)}
+button:hover{transform:translateY(-3px);box-shadow:0 10px 22px #4b2fbf44}
+dialog{margin:auto;border:0;border-radius:24px;padding:40px;text-align:center;width:min(430px,92%);color:#1d1846}
+dialog[open]{animation:pop .4s}
+dialog::backdrop{background:#0b0824cc;backdrop-filter:blur(6px)}
+dialog p{margin:14px 0 22px}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+@media(max-width:800px){main,.row{grid-template-columns:1fr}form{padding:22px}}
+
+html{scroll-behavior:smooth}
+[hidden]{display:none!important}
+body{background-attachment:fixed}
+nav{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:12px 5%;background:#140f3cdd;backdrop-filter:blur(10px);color:#fff}
+nav b{font:800 1.5rem 'Playfair Display',serif;color:#ffb648}
+nav a{color:#fff;text-decoration:none;margin-right:16px}
+nav a:hover{color:#ffb648}
+nav button{color:#fff;border-color:#fff8;padding:4px 14px}
+header{min-height:85vh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:30px;text-align:center;padding:30px 16px;color:#fff;background:#140f3c center/cover}
+header h2{font-size:clamp(2.6rem,7vw,5.5rem);max-width:900px}
+#count{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+#count div{min-width:90px;padding:14px;border-radius:18px;background:#ffffff22;backdrop-filter:blur(8px);font-size:.95rem}
+#count strong{display:block;font-size:2.2rem}
+.cta{background:linear-gradient(120deg,#ffb648,#ff7a8a);color:#1d1846;padding:13px 30px;border-radius:30px;font-weight:600;text-decoration:none}
+#events{background:#fbf9ff;padding:80px 5%;text-align:center}
+#events>h2{font-size:2.6rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;max-width:1150px;margin:30px auto 0;text-align:left}
+.card{position:relative;height:400px;border-radius:22px;overflow:hidden;cursor:pointer;color:#fff;transition:.4s}
+.card:hover{transform:translateY(-10px);box-shadow:0 24px 45px #4b2fbf66}
+.photo{background:linear-gradient(135deg,#4b2fbf,#e0366f) center/cover}
+.card .photo{position:absolute;inset:0;transition:transform .9s}
+.card:hover .photo{transform:scale(1.1)}
+.card .body{position:absolute;bottom:0;width:100%;padding:80px 22px 22px;background:linear-gradient(transparent,#120c38 60%)}
+.card h3{font:800 1.6rem 'Playfair Display',serif}
+.card span{display:inline-block;margin-top:12px;color:#ffb648;font-weight:600}
+#info{padding:0;width:min(560px,92%);text-align:left;overflow:auto}
+#info[open]{animation:reveal .7s}
+#info .photo{height:260px}
+.text{padding:28px}
+.text button{margin:6px 6px 0 0}
+@keyframes reveal{from{clip-path:circle(0)}to{clip-path:circle(150%)}}
+body.dark #events{background:#100d2b;color:#f1eeff}
+body.dark form,body.dark dialog{background:#1b1742;color:#f1eeff}
+body.dark input:not([type=radio],[type=checkbox]){background:#100d2b;color:#f1eeff;color-scheme:dark}
+body.dark button:not([type=submit]){color:#d5ccff;border-color:#b3a1ff}
+body.dark nav button{color:#fff}
+body.dark details{color:#b7b1e0}
+
+
+/* Same theme as Practical 1 */
+body{background:#fbf9ff}
+nav{position:fixed;top:0;width:100%;background:rgba(20,15,60,.75)}
+header{min-height:100vh;justify-content:flex-end;align-items:flex-start;text-align:left;padding:0 5% 90px;position:relative;transition:background-image 1s}
+#events>h2,form h2{color:#4b2fbf}
+.info{color:#1d1846}
+.info h1{color:#4b2fbf}
+form{box-shadow:0 20px 60px #2a1a8030}
+.card{height:460px}
+.card .body>p:not(.extra){max-height:0;opacity:0;overflow:hidden;transition:.5s}
+.card:hover .body>p,.card:focus-within .body>p{max-height:120px;opacity:1}
+@media(hover:none){.card .body>p:not(.extra){max-height:120px;opacity:1}}
+#dots{position:absolute;bottom:35px;right:5%;display:flex;gap:10px}
+#dots button{width:12px;height:12px;padding:0;border:0;border-radius:8px;background:#fff7}
+#dots button.on{width:34px;background:#ffb648}
+#info{width:min(950px,94%);height:min(560px,90vh)}
+#info[open]{display:grid;grid-template-columns:1.1fr 1fr;animation:reveal .7s cubic-bezier(.7,0,.2,1)}
+#info .photo{height:100%}
+#info .text{align-self:center;overflow-y:auto;max-height:100%}
+#info h2{font-size:2.3rem;color:#4b2fbf;margin-bottom:14px}
+#info p{margin-bottom:18px}
+#info::backdrop{background:#0b0824dd}
+@keyframes reveal{from{clip-path:circle(0 at var(--x,50%) var(--y,50%))}to{clip-path:circle(150% at var(--x,50%) var(--y,50%))}}
+@media(max-width:700px){#info[open]{grid-template-columns:1fr;grid-template-rows:180px 1fr}}
+body.dark{background:#100d2b}
+body.dark .info{color:#f1eeff}
+body.dark .info h1,body.dark form h2,body.dark #events>h2,body.dark #info h2{color:#b3a1ff}
+</style>
+</head>
+<body>
+  <!-- Practical 2: Online Event Registration Page using HTML5 -->
+  <nav>
+    <b>TechFest</b>
+    <div><a href="#home">Home</a><a href="#events">Events</a><a href="#register">Register</a><button type="button" id="theme">Dark mode</button></div>
+  </nav>
+
+  <header id="home">
+    <h2>Create. Compete. Celebrate.</h2>
+    <div id="count" aria-label="Time left until the event"></div>
+    <a class="cta" href="#register">Register now</a>
+    <div id="dots"></div>
+  </header>
+
+  <section id="events">
+    <h2>Pick your event</h2>
+    <p>Click a card to see the details.</p>
+    <div class="grid">
+      <article class="card" tabindex="0" data-event="Coding Contest" data-wiki="Computer_programming">
+        <div class="photo"></div>
+        <div class="body"><h3>Coding Contest</h3><p>Solve programming puzzles against the clock.</p><p class="extra" hidden>Three rounds of rising difficulty in C, C++, Java or Python. Solo entry, 10:00 AM, Computer Lab.</p><span>View event</span></div>
+      </article>
+      <article class="card" tabindex="0" data-event="Web Design" data-wiki="Web_design">
+        <div class="photo"></div>
+        <div class="body"><h3>Web Design</h3><p>Design and build a webpage on the spot.</p><p class="extra" hidden>You get a theme and two hours to create a page with HTML and CSS. Teams of two, 11:30 AM, Lab 2.</p><span>View event</span></div>
+      </article>
+      <article class="card" tabindex="0" data-event="Music and Dance" data-wiki="Dance_in_India">
+        <div class="photo"></div>
+        <div class="body"><h3>Music and Dance</h3><p>Take the stage and show your talent.</p><p class="extra" hidden>Solo or group performances of up to five minutes. Bring your track on a pen drive. 2:00 PM, Auditorium.</p><span>View event</span></div>
+      </article>
+      <article class="card" tabindex="0" data-event="Gaming" data-wiki="Esports">
+        <div class="photo"></div>
+        <div class="body"><h3>Gaming</h3><p>Compete in friendly gaming matches.</p><p class="extra" hidden>Knockout matches with team and solo games. Devices are checked before play. 3:30 PM, Seminar Hall.</p><span>View event</span></div>
+      </article>
+    </div>
+  </section>
+
+  <main id="register">
+    <section class="info">
+      <h1>TechFest 2027</h1>
+      <p>A day of coding, design, music and games at our college. Meet new people, show your talent and win prizes.</p>
+      <p><strong>Date:</strong> 20 February 2027<br><strong>Venue:</strong> College Auditorium</p>
+
+      <div class="ticket" aria-hidden="true">
+        <small>Entry pass</small>
+        <h2 id="tName">Your name</h2>
+        <p id="tEvent">Choose an event</p>
+        <p class="stub">TechFest 2027</p>
+      </div>
+    </section>
+
+    <form id="form">
+      <h2>Register now</h2>
+      <div class="bar"><span id="progress"></span></div>
+
+      <label for="name">Participant name</label>
+      <input type="text" id="name" name="name" required minlength="3" pattern="[A-Za-z .]+" title="Use letters and spaces only" placeholder="Priya Sharma">
+
+      <label for="email">Email address</label>
+      <input type="email" id="email" name="email" required placeholder="priya@example.com">
+
+      <div class="row">
+        <div>
+          <label for="phone">Phone number</label>
+          <input type="tel" id="phone" name="phone" required pattern="[6-9][0-9]{9}" maxlength="10" title="Enter a 10-digit mobile number" placeholder="9876543210">
+        </div>
+        <div>
+          <label for="dob">Date of birth</label>
+          <input type="date" id="dob" name="dob" required min="1980-01-01" max="2011-12-31">
+        </div>
+      </div>
+
+      <fieldset>
+        <legend>Event category</legend>
+        <label class="pick"><input type="radio" name="category" value="Coding Contest" required><span>Coding Contest</span></label>
+        <label class="pick"><input type="radio" name="category" value="Web Design"><span>Web Design</span></label>
+        <label class="pick"><input type="radio" name="category" value="Music and Dance"><span>Music and Dance</span></label>
+        <label class="pick"><input type="radio" name="category" value="Gaming"><span>Gaming</span></label>
+      </fieldset>
+
+      <label class="terms"><input type="checkbox" id="terms" required> I accept the event terms and conditions</label>
+      <details>
+        <summary>Read the terms</summary>
+        <p>Carry your college ID, arrive 30 minutes early and follow the organisers’ instructions.</p>
+      </details>
+
+      <div class="actions">
+        <button type="submit">Submit registration</button>
+        <button type="reset">Reset form</button>
+      </div>
+    </form>
+  </main>
+
+  <dialog id="info">
+    <div class="photo" id="iphoto"></div>
+    <div class="text">
+      <h2 id="ititle"></h2>
+      <p id="itext"></p>
+      <button type="button" id="choose">Register for this event</button>
+      <button type="button" id="iclose">Close</button>
+      <p><br><button type="button" id="prev">Previous</button> <button type="button" id="next">Next event</button></p>
+    </div>
+  </dialog>
+
+  <dialog id="done">
+    <h2>You are registered</h2>
+    <p id="message"></p>
+    <button id="ok">Close</button>
+  </dialog>
+
+  <script>
+const form = document.querySelector('#form');
+const dialog = document.querySelector('#done');
+
+// Update the ticket and progress bar while the user types
+function update() {
+  const name = form.elements.name.value.trim();
+  const category = form.elements.category.value;
+  document.querySelector('#tName').textContent = name || 'Your name';
+  document.querySelector('#tEvent').textContent = category || 'Choose an event';
+
+  const fields = ['name', 'email', 'phone', 'dob'].map(id => document.getElementById(id));
+  let filled = fields.filter(field => field.value && field.checkValidity()).length;
+  if (category) filled++;
+  if (document.querySelector('#terms').checked) filled++;
+  document.querySelector('#progress').style.width = (filled / 6) * 100 + '%';
+}
+
+form.addEventListener('input', update);
+
+// Wait for the form to clear before updating the ticket
+form.addEventListener('reset', () => setTimeout(update));
+
+// Runs only when all the HTML validation passes
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  document.querySelector('#message').textContent =
+    `Thank you, ${form.elements.name.value.trim()}. Your place in ${form.elements.category.value} is noted for TechFest 2027.`;
+  dialog.showModal();
+});
+
+document.querySelector('#ok').addEventListener('click', () => {
+  dialog.close();
+  form.reset();
+});
+
+const $ = selector => document.querySelector(selector);
+const info = $('#info');
+let selected;
+
+// Load event photos; the first one also becomes the banner
+document.querySelectorAll('.card').forEach(async (card, index) => {
+  card.addEventListener('click', () => openEvent(card));
+  card.addEventListener('keydown', e => { if (e.key === 'Enter') openEvent(card); });
+  // Photos from Pexels for these two cards
+  const art = {
+    'Coding Contest': "https://images.pexels.com/photos/4164418/pexels-photo-4164418.jpeg?auto=compress&cs=tinysrgb&w=1000",
+    'Web Design': "https://images.pexels.com/photos/14553709/pexels-photo-14553709.jpeg?auto=compress&cs=tinysrgb&w=1000"
+  }[card.dataset.event];
+  if (art) {
+    card.dataset.img = art;
+    card.querySelector('.photo').style.backgroundImage = `url("${art}")`;
+    return;
+  }
+  try {
+    const url = 'https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&origin=*' +
+      '&redirects=1&prop=pageimages&piprop=thumbnail&pithumbsize=1280&titles=' + card.dataset.wiki;
+    const data = await (await fetch(url)).json();
+    const src = data.query.pages[0].thumbnail?.source;
+    if (!src) return;
+    card.dataset.img = src;
+    card.querySelector('.photo').style.backgroundImage = `url("${src}")`;
+    if (false) $('header').style.backgroundImage = `linear-gradient(#140f3ccc, #4b2fbf99), url("${src}")`;
+  } catch (error) {
+    console.log('Photo could not load');
+  }
+});
+
+function openEvent(card) {
+  selected = card.dataset.event;
+  $('#ititle').textContent = selected;
+  $('#itext').textContent = card.querySelector('.extra').textContent;
+  $('#iphoto').style.backgroundImage = card.dataset.img ? `url("${card.dataset.img}")` : '';
+  info.showModal();
+}
+
+$('#iclose').addEventListener('click', () => info.close());
+
+// Select the event in the form and go to it
+$('#choose').addEventListener('click', () => {
+  info.close();
+  form.querySelector(`input[value="${selected}"]`).checked = true;
+  update();
+  $('#register').scrollIntoView();
+});
+
+$('#theme').addEventListener('click', () => {
+  const dark = document.body.classList.toggle('dark');
+  $('#theme').textContent = dark ? 'Light mode' : 'Dark mode';
+});
+
+// Countdown to the event date
+function countdown() {
+  const left = Math.max(0, new Date('2027-02-20T10:00:00') - new Date());
+  const parts = {
+    Days: Math.floor(left / 86400000),
+    Hours: Math.floor(left / 3600000) % 24,
+    Minutes: Math.floor(left / 60000) % 60,
+    Seconds: Math.floor(left / 1000) % 60
+  };
+  $('#count').innerHTML = Object.entries(parts)
+    .map(([label, value]) => `<div><strong>${value}</strong>${label}</div>`).join('');
+}
+countdown();
+setInterval(countdown, 1000);
+
+
+// Banner slideshow with dots
+const eventCards = [...document.querySelectorAll('.card')];
+let slide = 0;
+eventCards.forEach((card, i) => {
+  const dot = document.createElement('button');
+  dot.type = 'button';
+  dot.setAttribute('aria-label', 'Show photo ' + (i + 1));
+  dot.addEventListener('click', () => showSlide(i));
+  $('#dots').appendChild(dot);
+});
+function showSlide(i) {
+  slide = i;
+  const src = eventCards[i].dataset.img;
+  if (src) $('header').style.backgroundImage = `linear-gradient(#140f3c55, #140f3ccc), url("${src}")`;
+  document.querySelectorAll('#dots button').forEach((d, n) => d.classList.toggle('on', n === i));
+}
+setTimeout(() => showSlide(0), 800);
+setInterval(() => showSlide((slide + 1) % eventCards.length), 5000);
+
+// Popup grows from the click point
+let openIndex = 0;
+eventCards.forEach((card, i) => card.addEventListener('click', e => {
+  openIndex = i;
+  const box = info.getBoundingClientRect();
+  info.style.setProperty('--x', (e.clientX - box.left) + 'px');
+  info.style.setProperty('--y', (e.clientY - box.top) + 'px');
+}));
+function step(direction) {
+  openIndex = (openIndex + direction + eventCards.length) % eventCards.length;
+  const card = eventCards[openIndex];
+  selected = card.dataset.event;
+  $('#ititle').textContent = selected;
+  $('#itext').textContent = card.querySelector('.extra').textContent;
+  $('#iphoto').style.backgroundImage = card.dataset.img ? `url("${card.dataset.img}")` : '';
+}
+$('#prev').addEventListener('click', () => step(-1));
+$('#next').addEventListener('click', () => step(1));
+</script>
+</body>
+</html>
